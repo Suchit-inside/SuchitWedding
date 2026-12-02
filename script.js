@@ -1594,9 +1594,20 @@ function initWishes() {
   if (!form || !nameEl || !msgEl || !listEl) return;
 
   const KEY = 'rs_wedding_wishes_v2';
+  const SEED_WISHES = [
+    {
+      name: 'Rohit Landge',
+      message: 'Congratulations, brother! ❤️ Wishing you both a lifetime of happiness, endless love, beautiful memories, and togetherness. May this new chapter of life bring you nothing but joy and blessings.',
+      at: 1796234312000,
+    },
+  ];
   try { localStorage.removeItem('rs_wedding_wishes_v1'); } catch (_) {}
+  const withSeed = (items) => {
+    const hasSeed = items.some((w) => w.name === SEED_WISHES[0].name && w.message === SEED_WISHES[0].message);
+    return hasSeed ? items : [...items, ...SEED_WISHES];
+  };
   const loadLocal = () => {
-    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (_) { return []; }
+    try { return withSeed(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (_) { return [...SEED_WISHES]; }
   };
   const saveLocal = (items) => {
     try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (_) {}
