@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/">
+<meta name="color-scheme" content="only light">
+<style>:root,html,body{color-scheme:only light}</style>
+<script>
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('reduce-motion');
+  }
+</script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f0e4d2" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Suchit &amp; Dr. Ruchita — Wedding Invitation</title>
+  <meta name="description" content="Suchit &amp; Dr. Ruchita invite you to celebrate their wedding, 8 – 10 January 2027." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Suchit &amp; Dr. Ruchita" />
+  <meta property="og:url" content="https://suchitruchita.vercel.app/" />
+  <meta property="og:title" content="Suchit &amp; Dr. Ruchita — Wedding Invitation" />
+  <meta property="og:description" content="Suchit &amp; Dr. Ruchita invite you to celebrate their wedding, 8 – 10 January 2027." />
+  <meta property="og:image" content="https://suchitruchita.vercel.app/assets/og/og_rs.jpg?v=3" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="764" />
+  <meta property="og:image:alt" content="Suchit &amp; Dr. Ruchita — Wedding Invitation" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://suchitruchita.vercel.app/assets/og/og_rs.jpg?v=3" />
+
+  <!-- Fonts
+       Hindi (the default): Amita (bold) for the couple's names and the event
+       names; Kruti Dev 010 for every other Hindi line, as on akshita-weds-
+       yatin (script.js types it in Kruti's key code, see KRUTI DEV); Eczar
+       for any Devanagari Kruti cannot carry (the Om).
+       English:
+         Symphony Pro       = the names and the event names, as on
+                              sudha-weds-hemant (self-hosted)
+         Great Vibes        = script headings
+         Bodoni Moda        = dates and times
+         Cinzel             = display caps
+         Cormorant Garamond = body, lineage -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amita:wght@700&family=Great+Vibes&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+
+  <link rel="preload" as="image" href="assets/intro/intro.webp" fetchpriority="high" />
+  <!-- the monogram is cued 3.1s into the intro film; decoded by then -->
+  <link rel="preload" as="image" href="assets/logo/logo_rs_wine.webp?v=2" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/hero/hero_bg.webp" />
+  <link rel="preload" as="font" type="font/woff2" href="assets/font/Kruti_Dev_010.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="assets/font/SymphonyPro-Regular.woff2" crossorigin />
+
+  <link rel="preload" as="image" href="assets/intro/intro.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/logo/logo_rs_wine.webp?v=2" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/hero/hero_bg.webp" />
+  <link rel="stylesheet" href="style.css?v=b70a6496" />
+</head>
+<body>
+
+<div id="device-frame">
+
+  <!-- ============================================================
+       Section 1: Intro. The card waits on its first frame with the
+       language choice at its foot (akshita-weds-yatin's gate); the choice
+       starts the music and nikhil-weds-divya's ribbon film, and the
+       couple's KD monogram lands in the cream the ribbon leaves.
+       ============================================================ -->
+  <div class="intro-screen is-active" id="introScreen" aria-label="Tap to begin">
+    <video
+      id="introVideo"
+      class="scene-video"
+      poster="assets/intro/intro.webp"
+      muted
+      playsinline
+      webkit-playsinline
+      disableremoteplayback
+      disablepictureinpicture
+      preload="auto"
+      aria-hidden="true"
+    ></video>
+
+    <!-- logo_kd.webp recoloured from its grey to the ribbon's wine -->
+    <div class="intro-crest" id="introCrest" aria-hidden="true">
+      <img class="intro-crest-mark" src="assets/logo/logo_rs_wine.webp?v=2" alt="" width="477" height="640" decoding="async" draggable="false" />
+    </div>
+
+    <!-- the choice, in both languages, from the first frame: each button
+         opens the invite in its language (a tap anywhere else opens it in
+         Hindi). Excluded from the Kruti conversion (.begin-langs) except the
+         line above, which converts like any Hindi line. -->
+    <!-- the call, in the middle of the card: centred in the clear cream
+         under the ribbon's bow (measured off intro.webp: bow ends 55.5%,
+         flowers begin 69%) -->
+    <p class="begin-tap" aria-hidden="true">Tap to begin</p>
+  </div>
+  <div class="cream-dissolve" id="creamDissolve" aria-hidden="true"></div>
+
+
+  <!-- ============================================================
+       Section 2: Hero (yashika-weds-vidur's garden courtyard, the same
+       film and boughs). The names stand in the sky between the boughs.
+       ============================================================ -->
+  <section class="hero-screen" id="hero" aria-label="सुचित एवं डॉ. रुचिता" data-i18n-aria="hero.aria">
+    <div class="hero-film" aria-hidden="true">
+      <video class="hero-bg" id="heroBg" src="assets/hero/hero_bg.mp4" poster="assets/hero/hero_bg.webp"
+             muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
+    </div>
+
+    <img class="hero-bough hero-bough--left" src="assets/hero/hanging_left.webp" alt="" aria-hidden="true" draggable="false" />
+    <img class="hero-bough hero-bough--right" src="assets/hero/hanging_right.webp" alt="" aria-hidden="true" draggable="false" />
+
+    <div class="hero-content">
+      <p class="hero-eyebrow" data-i18n="hero.eyebrow">मंगल परिणय</p>
+      <h1 class="hero-names">
+        <span class="hn-line hn-line--groom hd" data-i18n="name.groom">सुचित</span>
+        <span class="hn-amp" aria-hidden="true" data-i18n="hero.amp">संग</span>
+        <span class="hn-line hn-line--bride hd" data-i18n="name.bride">डॉ. रुचिता</span>
+      </h1>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span class="scroll-cue-label" data-i18n="hero.scroll">नीचे देखें</span>
+      <span class="scroll-arrows"><i></i><i></i><i></i></span>
+    </div>
+  </section>
+
+  <!-- Scratch to reveal our special date -->
+  <section id="reveal" class="reveal-sec" aria-labelledby="revealTitle">
+    <div class="reveal-crest" aria-hidden="true">
+      <img src="assets/extra/scratch-seal.webp" alt="" width="380" height="130" loading="lazy" decoding="async" />
+    </div>
+    <p class="reveal-eyebrow">A LITTLE SECRET AWAITS…</p>
+    <h2 class="reveal-title hd" id="revealTitle">Scratch to reveal our special date</h2>
+    <div class="scratch-box" id="scratchBox">
+      <div class="hidden-date" aria-label="Wedding day: 10 January 2027">
+        <span class="paper-weekday" aria-hidden="true">SUNDAY</span>
+        <span class="paper-date" aria-hidden="true">10 January 2027</span>
+        <span class="paper-caption" aria-hidden="true">Our forever begins.</span>
+      </div>
+      <canvas id="scratchCanvas" width="840" height="467" aria-hidden="true"></canvas>
+    </div>
+    <button id="revealDateBtn" class="reveal-tap-btn" type="button">OR TAP TO REVEAL &#8599;</button>
+    <p id="scratchStatus" class="sr-only" role="status"></p>
+  </section>
+
+
+  <!-- ============================================================
+       Section 3: The invitation (yashika-weds-vidur's card and reveal).
+       Wording is the family's printed card (additional(do_not_push)/
+       info.jpeg): Om Namah Shivaya and Jai Guru Ji in its top corners,
+       Shri Ganeshaya Namah, then the groom's
+       family and the bride's (the shloka and the family deity's line
+       taken out at the family's ask).
+       ============================================================ -->
+  <section class="invite-screen" id="invite" aria-label="निमंत्रण" data-i18n-aria="inv.aria">
+    <div class="inv-card">
+      <img class="inv-card__paper" src="assets/invite/invite_card.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" />
+
+      <div class="invite-content">
+        <img class="inv-mark" src="assets/invite/gautam_buddha.webp" alt="Gautam Buddha" width="1024" height="1024" loading="lazy" decoding="async" />
+
+        <p class="inv-sacred" data-i18n="inv.sacred">मंगलपरिणय</p>
+
+        <p class="inv-bless" data-split="words" data-i18n="inv.bless">|| आशीर्वाद ||<br>स्व. सौ. शांताबाई व स्व. श्री देवरावजी सोमकुंवर</p>
+
+        <p class="inv-request" data-split="words" data-i18n="inv.request">प्रेम आणि सहजीवनाच्या या नव्या प्रवासात, आम्ही,<br>सौ. सुनंदा व श्री वामनरावजी सोमकुंवर<br><span class="inv-place">(नागपूर.)</span><br>आमच्या लाडक्या सुपुत्राच्या शुभमंगल सोहळ्यास आपली स्नेहमयी उपस्थिती प्रार्थितो</p>
+
+        <p class="inv-honor" data-i18n="inv.honorGroom">उपासक &bull; आयु.</p>
+        <h2 class="inv-name inv-name--groom hd" data-i18n="name.groom">सुचित</h2>
+        <p class="inv-kin" data-i18n="inv.kinGroom">आयु. सुनंदाताई व आयु. वामनरावजी सोमकुंवर यांचे जेष्ठ चिरंजीव<br><span class="inv-place">नागपूर</span></p>
+
+        <p class="inv-amp" aria-hidden="true" data-i18n="inv.with">संग</p>
+
+        <p class="inv-honor" data-i18n="inv.honorBride">उपासिका &bull; आयु.</p>
+        <h2 class="inv-name inv-name--bride hd" data-i18n="name.bride">डॉ. रुचिता</h2>
+        <p class="inv-kin" data-i18n="inv.kinBride">आयु. धम्मज्योती व आयु. तिर्थराजजी सोनटक्के यांची कन्या<br><span class="inv-place">(वैशाली नगर, भंडारा.)</span></p>
+
+        <p class="inv-close" data-i18n="inv.close">या नव्या प्रवासाच्या सुरुवातीस आपली स्नेहपूर्ण उपस्थिती व आशीर्वाद लाभो, हीच सदिच्छा.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       Section 4: The celebrations (nikhil-weds-divya's cards: one film to
+       a screen, the day, the name, the time and the place over it).
+       Programme from additional(do_not_push)/info.txt. Mandap and Haldi
+       share a card, and so do Sagai and Sangeet (the family's ask); the
+       Ganesh Pujan the same morning at the same hotel rides on the Haldi
+       card; the Aashirwad Samaroh has a card of its own.
+       Every film is a *_loop.mp4 cut from the supplied one at its best
+       natural loop point (the frame pair that matches most closely, found
+       by search), with only a 1-8 frame blend across the join, so `loop`
+       wraps on what reads as an ordinary frame step and nothing is shown
+       doubled. The supplied films stay beside them, unused.
+       ============================================================ -->
+  <section class="events" id="events" aria-label="परिणय कार्यक्रम">
+
+    <article class="ev-card ev-card--mehendi" id="ev-mehendi" aria-labelledby="evMehendiTitle">
+      <div class="ev-art" aria-hidden="true">
+        <video class="ev-layer ev-bg" src="assets/events/mehendi.mp4" poster="assets/events/mehendi.webp"
+               muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+      </div>
+      <div class="ev-motes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="ev-content">
+        <p class="ev-day" data-i18n="ev.d08">08</p>
+        <p class="ev-month" data-i18n="ev.m08">शुक्रवार, जानेवारी 2027</p>
+        <h2 class="ev-title hd" id="evMehendiTitle" data-i18n="ev.mehendi">मेहंदी</h2>
+        <p class="ev-venue">
+          <a class="ev-venue-link" href="https://maps.app.goo.gl/ShxCRgZ8XxFHv7nE9" target="_blank" rel="noopener noreferrer" data-i18n="ev.nagpur">मूळ गाव</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="ev-card ev-card--mata" id="ev-mata" aria-labelledby="evMataTitle">
+      <div class="ev-art" aria-hidden="true">
+        <video class="ev-layer ev-bg" src="assets/events/buddha_vandana_loop.mp4?v=5" poster="assets/events/buddha_vandana_loop.webp?v=2"
+               muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+      </div>
+      <div class="ev-motes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="ev-content">
+        <p class="ev-day" data-i18n="ev.d09">09</p>
+        <p class="ev-month" data-i18n="ev.m09">शनिवार, जानेवारी 2027</p>
+        <h2 class="ev-title hd" id="evMataTitle" data-i18n="ev.mata">बुद्ध वंदना</h2>
+        <p class="ev-time" data-i18n="ev.mataTime">प्रातः 11:00 बजे</p>
+        <p class="ev-venue">
+          <a class="ev-venue-link" href="https://maps.app.goo.gl/ShxCRgZ8XxFHv7nE9" target="_blank" rel="noopener noreferrer" data-i18n="ev.nagpur">मूळ गाव</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="ev-card ev-card--haldi" id="ev-haldi" aria-labelledby="evHaldiTitle">
+      <div class="ev-art" aria-hidden="true">
+        <video class="ev-layer ev-bg" src="assets/events/haldi_bg_loop.mp4" poster="assets/events/haldi_bg_loop.webp"
+               muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+      </div>
+      <div class="ev-motes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="ev-content">
+        <p class="ev-day" data-i18n="ev.d09">09</p>
+        <p class="ev-month" data-i18n="ev.m09">शनिवार, जानेवारी 2027</p>
+        <h2 class="ev-title hd" id="evHaldiTitle" data-i18n="ev.haldi">हल्दी</h2>
+        <p class="ev-time" data-i18n="ev.t1900">सायं. 7:00 बजे</p>
+        <p class="ev-venue">
+          <a class="ev-venue-link" href="https://maps.app.goo.gl/ShxCRgZ8XxFHv7nE9" target="_blank" rel="noopener noreferrer" data-i18n="ev.nagpur">मूळ गाव</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="ev-card ev-card--baraat" id="ev-baraat" aria-labelledby="evBaraatTitle">
+      <div class="ev-art" aria-hidden="true">
+        <video class="ev-layer ev-bg" src="assets/events/baraat_loop.mp4" poster="assets/events/baraat.webp"
+               muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+      </div>
+      <div class="ev-motes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="ev-content">
+        <p class="ev-day" data-i18n="ev.d10">10</p>
+        <p class="ev-month" data-i18n="ev.m10">रविवार, जानेवारी 2027</p>
+        <h2 class="ev-title hd" id="evBaraatTitle" data-i18n="ev.baraat">वरात प्रस्थान</h2>
+        <p class="ev-time" data-i18n="ev.t1730">सायं. 5:30 बजे</p>
+        <p class="ev-venue">
+          <a class="ev-venue-link" href="https://maps.app.goo.gl/x62sxKH1cdG28BGa7" target="_blank" rel="noopener noreferrer" data-i18n="ev.princess">&ldquo;Princess Lawns&rdquo;</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="ev-card ev-card--wedding" id="ev-wedding" aria-labelledby="evWeddingTitle">
+      <div class="ev-art" aria-hidden="true">
+        <video class="ev-layer ev-bg" src="assets/events/wedding_web_loop.mp4?v=7" poster="assets/events/wedding_web_loop.webp?v=4"
+               muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+      </div>
+      <div class="ev-motes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="ev-content">
+        <p class="ev-day" data-i18n="ev.d10">10</p>
+        <p class="ev-month" data-i18n="ev.m10">रविवार, जानेवारी 2027</p>
+        <h2 class="ev-title hd" id="evWeddingTitle" data-i18n="ev.wedding">मंगल परिणय</h2>
+        <p class="ev-time" data-i18n="ev.t1830">सायं. ६.३० वाजता</p>
+        <p class="ev-venue">
+          <a class="ev-venue-link" href="https://maps.app.goo.gl/x62sxKH1cdG28BGa7" target="_blank" rel="noopener noreferrer" data-i18n="ev.princess">&ldquo;Princess Lawns&rdquo;</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="ev-card ev-card--reception" id="ev-reception" aria-labelledby="evReceptionTitle">
+      <div class="ev-art" aria-hidden="true">
+        <video class="ev-layer ev-bg" src="assets/events/reception_bg_loop.mp4?v=3" poster="assets/events/reception_bg.webp"
+               muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+      </div>
+      <div class="ev-stars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="ev-content">
+        <p class="ev-day" data-i18n="ev.d10">10</p>
+        <p class="ev-month" data-i18n="ev.m10">रविवार, जानेवारी 2027</p>
+        <h2 class="ev-title hd" id="evReceptionTitle" data-i18n="ev.reception">स्वरुची भोज</h2>
+        <p class="ev-verse ev-verse--sub" data-i18n="ev.dinner">मंगल परिणयानंतर लगेच</p>
+        <p class="ev-venue">
+          <a class="ev-venue-link" href="https://maps.app.goo.gl/x62sxKH1cdG28BGa7" target="_blank" rel="noopener noreferrer" data-i18n="ev.princess">&ldquo;Princess Lawns&rdquo;</a>
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <!-- Our Venue -->
+  <section id="venue" class="venue-sec" aria-labelledby="venueTitle">
+    <div class="venue-inner">
+      <h2 class="venue-heading" id="venueTitle">OUR VENUE</h2>
+      <div class="sh-ornament venue-ornament" aria-hidden="true">
+        <span class="sh-rule"></span><span class="sh-diamond"></span><span class="sh-rule"></span>
+      </div>
+      <p class="venue-sub">The place where<br>forever begins</p>
+
+      <div class="venue-map-card">
+        <iframe
+          class="venue-map-frame"
+          title="Princess Lawns, Nagpur on Google Maps"
+          src="https://www.google.com/maps?q=21.089916,79.140096+(Princess%20Lawns)&z=16&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+      </div>
+
+      <div class="venue-card">
+        <h3 class="venue-name">
+          <svg class="venue-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg>
+          <span>Princess Lawns</span>
+        </h3>
+        <p class="venue-addr">
+          <svg class="venue-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+          <span>New Narsala Road, Narsala<br>Dighori, Nagpur</span>
+        </p>
+        <div class="venue-date-pill">
+          <svg class="venue-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>10 JANUARY 2027 &bull; 06:30 PM</span>
+        </div>
+        <a class="venue-btn" href="https://maps.app.goo.gl/x62sxKH1cdG28BGa7" target="_blank" rel="noopener noreferrer">
+          <svg class="venue-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          <span>GET DIRECTIONS</span>
+        </a>
+        <a class="venue-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Suchit%20%26%20Dr.%20Ruchita%20%E2%80%94%20Wedding&amp;dates=20270110T130000Z%2F20270110T170000Z&amp;ctz=Asia%2FKolkata&amp;details=Wedding%20Ceremony%20at%206%3A30%20PM%20at%20Princess%20Lawns%2C%20Nagpur.&amp;location=Princess%20Lawns%2C%20New%20Narsala%20Road%2C%20Narsala%2C%20Dighori%2C%20Nagpur" target="_blank" rel="noopener noreferrer">
+          <svg class="venue-ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>ADD TO CALENDAR</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       Section 7: RSVP, a call away (the house component). The names and
+       number is the family's (Devyani).
+       ============================================================ -->
+  <section class="rsvp" id="rsvp" aria-labelledby="rsvpTitle">
+    <div class="rsvp-inner">
+      <div class="rsvp-rule rsvp-reveal" aria-hidden="true">
+        <span class="rsvp-rule-line"></span><span class="rsvp-rule-mark"></span><span class="rsvp-rule-line"></span>
+      </div>
+
+      <h2 class="rsvp-heading rsvp-reveal" id="rsvpTitle" data-i18n="rsvp.heading">संपर्क सूत्र</h2>
+      <div class="rsvp-sub-rule rsvp-reveal" aria-hidden="true"></div>
+      <p class="rsvp-note rsvp-reveal" data-i18n="rsvp.note">समय, यात्रा या किसी भी जानकारी के लिए संपर्क करें।</p>
+
+      <ul class="rsvp-contacts" aria-label="RSVP">
+        <li class="rsvp-person rsvp-reveal">
+          <p class="rsvp-name" data-i18n="rsvp.p1">श्री संजय देवराव सोमकुंवर</p>
+          <div class="rsvp-row">
+            <a class="rsvp-num" href="tel:+918975332223">89753 32223</a>
+            <span class="rsvp-actions">
+              <a class="rsvp-action rsvp-action--phone" href="tel:+918975332223" aria-label="Call Mr. Sanjay Devrao Somkuwar on 89753 32223">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.32.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.29 21 3 13.71 3 4.5c0-.55.45-1 1-1H7.5c.55 0 1 .45 1 1 0 1.26.2 2.46.57 3.57.12.36.03.76-.24 1.02L6.6 10.8z"/></svg>
+              </a>
+              <a class="rsvp-action rsvp-action--wa" href="https://wa.me/918975332223" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Mr. Sanjay Devrao Somkuwar on 89753 32223">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.38c0-4.54 3.7-8.25 8.25-8.25zM8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.72 2.75 4.23 3.75.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28-.25-.13-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.63.79-.77.95-.14.17-.28.19-.53.07-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47z"/></svg>
+              </a>
+            </span>
+          </div>
+        </li>
+        <li class="rsvp-person rsvp-reveal">
+          <p class="rsvp-name" data-i18n="rsvp.p2">श्री अनिकेत वामन सोमकुंवर</p>
+          <div class="rsvp-row">
+            <a class="rsvp-num" href="tel:+917350979341">73509 79341</a>
+            <span class="rsvp-actions">
+              <a class="rsvp-action rsvp-action--phone" href="tel:+917350979341" aria-label="Call Mr. Aniket Waman Somkuwar on 73509 79341">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.32.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.29 21 3 13.71 3 4.5c0-.55.45-1 1-1H7.5c.55 0 1 .45 1 1 0 1.26.2 2.46.57 3.57.12.36.03.76-.24 1.02L6.6 10.8z"/></svg>
+              </a>
+              <a class="rsvp-action rsvp-action--wa" href="https://wa.me/917350979341" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Mr. Aniket Waman Somkuwar on 73509 79341">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.38c0-4.54 3.7-8.25 8.25-8.25zM8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.72 2.75 4.23 3.75.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28-.25-.13-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.63.79-.77.95-.14.17-.28.19-.53.07-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47z"/></svg>
+              </a>
+            </span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Leave a Little Love (Wishes) -->
+  <section id="wishes" class="wishes-sec" aria-labelledby="wishesTitle">
+    <div class="bl-film" aria-hidden="true">
+      <video class="bl-film__video" id="blFilm" src="assets/blessings/bg_maps.mp4" poster="assets/blessings/bg_maps_start.webp"
+             muted playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+    </div>
+    <p class="wishes-eyebrow">YOUR WISHES</p>
+    <h2 class="wishes-title hd" id="wishesTitle">Leave a Little Love</h2>
+    <form id="wishForm" class="wish-form" novalidate>
+      <label class="sr-only" for="wishName">Your name</label>
+      <input id="wishName" type="text" placeholder="Your name" required maxlength="100" autocomplete="name" />
+      <label class="sr-only" for="wishMessage">Your message</label>
+      <textarea id="wishMessage" placeholder="Your message" required maxlength="200" rows="4"></textarea>
+      <p class="wish-counter" id="wishCounter">0 / 200</p>
+      <button class="wish-submit" type="submit">LEAVE MESSAGE</button>
+      <p class="wish-note">Your name and wish will appear publicly below.</p>
+      <p class="wish-status" id="wishStatus" role="status"></p>
+    </form>
+    <div class="guest-wishes" id="guestWishes"></div>
+  </section>
+
+
+  <!-- ============================================================
+       Section 8: The countdown (yashika-weds-vidur's garland: the same
+       art, so its pendants are the same measured cells), on the invite's
+       own floral paper. Counts to the Panigrahan, 21 Nov 2026 12:30 PM IST.
+       ============================================================ -->
+  <section class="cd-screen" id="countdown" aria-label="उल्टी गिनती" data-i18n-aria="cd.aria">
+    <div class="cd-content">
+      <div class="cd-main">
+        <h2 class="cd-head" data-i18n="cd.head">शुभ घड़ी की प्रतीक्षा</h2>
+
+        <div class="cd-garland" id="countdownClock" role="timer" aria-live="off">
+          <img class="cd-garland__art" src="assets/countdown/countdown_garland.webp" alt="" aria-hidden="true" width="1200" height="420" draggable="false" loading="lazy" />
+          <img class="cd-dove cd-dove--l" src="assets/countdown/countdown_dove_l.webp" alt="" aria-hidden="true" width="1200" height="420" draggable="false" loading="lazy" />
+          <img class="cd-dove cd-dove--r" src="assets/countdown/countdown_dove_r.webp" alt="" aria-hidden="true" width="1200" height="420" draggable="false" loading="lazy" />
+          <div class="cd-cell cd-cell--1"><span class="cd-num" data-unit="d">00</span><span class="cd-lbl" data-i18n="cd.days">दिन</span></div>
+          <div class="cd-cell cd-cell--2"><span class="cd-num" data-unit="h">00</span><span class="cd-lbl" data-i18n="cd.hours">घंटे</span></div>
+          <div class="cd-cell cd-cell--3"><span class="cd-num" data-unit="m">00</span><span class="cd-lbl" data-i18n="cd.minutes">मिनट</span></div>
+          <div class="cd-cell cd-cell--4"><span class="cd-num" data-unit="s">00</span><span class="cd-lbl" data-i18n="cd.seconds">सेकंड</span></div>
+        </div>
+        <p class="cd-done" id="countdownDone" hidden data-i18n="cd.done">शुभ घड़ी आ गई है</p>
+
+        <!-- Google Calendar: the Panigrahan, 12:30 PM IST (07:00 UTC), and
+             the Aashirwad Samaroh after it, to 11 PM IST (17:30 UTC) -->
+        <a class="cd-cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Suchit%20%26%20Dr.%20Ruchita%20%E2%80%94%20Wedding&amp;dates=20270110T130000Z%2F20270110T170000Z&amp;ctz=Asia%2FKolkata&amp;details=Wedding%20Ceremony%20at%206%3A30%20PM%20at%20Princess%20Lawns%2C%20Nagpur.&amp;location=Princess%20Lawns%2C%20New%20Narsala%20Road%2C%20Narsala%2C%20Dighori%2C%20Nagpur" target="_blank" rel="noopener">
+          <span class="cd-cal__label" data-i18n="cd.cal">कैलेंडर में जोड़ें</span>
+        </a>
+      </div>
+
+      <div class="cp-sign">
+        <p class="cp-couple" aria-label="सुचित एवं डॉ. रुचिता" data-i18n-aria="hero.aria"><span class="cp-couple__n cp-couple__n--groom hd" data-i18n="name.groom">सुचित</span><span class="cp-couple__amp" aria-hidden="true">&amp;</span><span class="cp-couple__n cp-couple__n--bride hd" data-i18n="name.bride">डॉ. रुचिता</span></p>
+        <p class="cp-sign-date"><span class="cp-sign-rule" aria-hidden="true"></span><span data-i18n="hero.date">10 जानेवारी 2027</span><span class="cp-sign-rule" aria-hidden="true"></span></p>
+        <img class="cp-mark" src="assets/logo/logo_rs_gold.webp?v=2" alt="" aria-hidden="true" width="477" height="640" loading="lazy" decoding="async" draggable="false" />
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p class="site-credit">
+      This website is made by <strong>Suchit</strong> with &hearts; love
+    </p>
+  </footer>
+
+  <!-- ============================================================
+       Music + the way around (yashika-weds-vidur's): the gramophone
+       plays/pauses, the compass opens a menu of the sections. They arrive
+       with the hero. No autoplay and no crossorigin on the <audio> (R2 has
+       no CORS): the intro's tap starts it.
+       ============================================================ -->
+  <audio id="bgMusic" src="assets/music/music.mp3" loop preload="auto" aria-hidden="true"></audio>
+
+  <div class="global-petals" aria-hidden="true">
+    <span class="petal-drop" style="--px:6%;--ps:22px;--pd:12s;--pdelay:-1s"></span>
+    <span class="petal-drop" style="--px:16%;--ps:18px;--pd:14s;--pdelay:-5s"></span>
+    <span class="petal-drop" style="--px:27%;--ps:24px;--pd:11s;--pdelay:-8s"></span>
+    <span class="petal-drop" style="--px:38%;--ps:20px;--pd:13.5s;--pdelay:-3s"></span>
+    <span class="petal-drop" style="--px:49%;--ps:26px;--pd:10.5s;--pdelay:-7s"></span>
+    <span class="petal-drop" style="--px:61%;--ps:19px;--pd:15s;--pdelay:-2s"></span>
+    <span class="petal-drop" style="--px:72%;--ps:23px;--pd:12.5s;--pdelay:-9s"></span>
+    <span class="petal-drop" style="--px:83%;--ps:21px;--pd:11.5s;--pdelay:-4s"></span>
+    <span class="petal-drop" style="--px:91%;--ps:25px;--pd:13s;--pdelay:-6s"></span>
+    <span class="petal-drop" style="--px:96%;--ps:17px;--pd:14.5s;--pdelay:-10s"></span>
+  </div>
+
+  <div class="site-controls" id="siteControls">
+    <button class="ctl-btn ctl-music" id="musicBtn" type="button" aria-label="Play music" aria-pressed="false">
+      <img src="assets/music/music_icon_web.webp" alt="" width="189" height="200" draggable="false" />
+      <span class="ctl-notes" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <button class="ctl-btn ctl-nav" id="navBtn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="navMenu">
+      <img src="assets/music/navigation_button_web.webp" alt="" width="240" height="240" draggable="false" />
+    </button>
+  </div>
+
+  <nav class="nav-menu" id="navMenu" aria-label="Sections" aria-hidden="true">
+    <div class="nav-scrim" data-nav-close></div>
+    <div class="nav-sheet">
+      <button class="nav-close" type="button" aria-label="Close the menu" data-nav-close><i></i><i></i></button>
+      <p class="nav-eyebrow" data-i18n="nav.couple">सुचित एवं डॉ. रुचिता</p>
+      <ul class="nav-list">
+        <li><a href="#hero" data-i18n="nav.home">मुख्य पृष्ठ</a></li>
+        <li><a href="#invite" data-i18n="nav.invite">निमंत्रण</a></li>
+      </ul>
+      <p class="nav-head" data-i18n="ev.title">परिणय कार्यक्रम</p>
+      <ul class="nav-list nav-list--events">
+        <li><a href="#ev-mehendi"><span class="nav-day">08</span><span class="nav-ev hd" data-i18n="ev.mehendi">मेहंदी</span></a></li>
+        <li><a href="#ev-mata"><span class="nav-day">09</span><span class="nav-ev hd" data-i18n="ev.mata">बुद्ध वंदना</span></a></li>
+        <li><a href="#ev-haldi"><span class="nav-day">09</span><span class="nav-ev hd" data-i18n="ev.haldi">हल्दी</span></a></li>
+        <li><a href="#ev-baraat"><span class="nav-day">10</span><span class="nav-ev hd" data-i18n="ev.baraat">वरात प्रस्थान</span></a></li>
+        <li><a href="#ev-wedding"><span class="nav-day">10</span><span class="nav-ev hd" data-i18n="ev.wedding">मंगल परिणय</span></a></li>
+        <li><a href="#ev-reception"><span class="nav-day">10</span><span class="nav-ev hd" data-i18n="ev.reception">स्वरुची भोज</span></a></li>
+      </ul>
+      <ul class="nav-list nav-list--close">
+        <li><a href="#gallery" data-i18n="gl.title">यादगार पल</a></li>
+        <li><a href="#blessings" data-i18n="bl.title">स्नेह एवं आशीर्वाद</a></li>
+        <li><a href="#rsvp" data-i18n="rsvp.heading">संपर्क सूत्र</a></li>
+        <li><a href="#countdown" data-i18n="nav.countdown">उल्टी गिनती</a></li>
+      </ul>
+    </div>
+  </nav>
+
+</div><!-- /device-frame -->
+
+<!-- Gallery lightbox: one photo at full size. At body level, outside every
+     isolation:isolate section, so nothing can paint over it. -->
+<div class="gl-box" id="galleryBox" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+  <img class="gl-box__img" id="galleryBoxImg" src="data:," alt="" />
+  <button class="gl-box__nav gl-box__nav--prev" type="button" aria-label="Previous photo"><i></i></button>
+  <button class="gl-box__nav gl-box__nav--next" type="button" aria-label="Next photo"><i></i></button>
+  <button class="gl-box__close" type="button" aria-label="Close photo"><i></i><i></i></button>
+</div>
+
+<script src="script.js?v=b70a6499" defer></script>
+</body>
+</html>
