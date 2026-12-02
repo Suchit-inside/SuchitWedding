@@ -1328,18 +1328,6 @@ html.is-hi .ev-verse { font-size: min(clamp(1.06rem, 4.6vw, 1.26rem), 2.4svh); }
   padding-top: 27svh;
 }
 
-.ev-card--mehendi {
-  --sky: #d5e2cc;
-  --seam-top: #e7cc96;
-  --seam-bot: #d68f80;
-  --ev-day: #26482b;
-  --ev-title: #1e3f23;
-  --ev-body: #26482b;
-  --ev-halo: rgba(255, 253, 246, 0.95);
-}
-.ev-card--mehendi .ev-content { padding-top: clamp(64px, 13svh, 120px); }
-.ev-card--mehendi .ev-art::after { height: clamp(40px, 6.5vh, 72px); }
-
 .ev-card--mamera {
   --sky: #e3ad9b;
   --seam-top: #e0ac78;
