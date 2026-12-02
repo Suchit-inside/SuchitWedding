@@ -77,6 +77,9 @@ html {
 html, body {
   margin: 0;
   padding: 0;
+  width: 100%;
+  min-height: 100%;
+  min-height: 100dvh;
   background: var(--blush);
   overflow-x: clip;
 }
@@ -2606,22 +2609,31 @@ html.is-switching #device-frame { animation: langSwap 520ms var(--ease-soft); }
    get the same layout in a centred 480px column. Every fixed element is
    re-pinned onto the column. Kept LAST.
    ============================================================ */
-#device-frame { width: 100%; }
+#device-frame { width: 100%; min-height: 100dvh; }
 
-@media (max-width: 599px) {
-  .intro-screen,
-  .hero,
+@media (max-width: 767px) {
+  .intro-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+  }
+  .hero-screen,
   .ev-card,
-  .blessings,
+  .venue-sec,
   .rsvp,
-  .countdown {
+  .wishes-sec,
+  .cd-screen {
+    width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
   }
   .invite-screen {
+    width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
-    padding: 0 0 clamp(90px, 14dvh, 140px);
+    padding: 0;
   }
   .inv-card {
     width: 100%;
@@ -2630,8 +2642,8 @@ html.is-switching #device-frame { animation: langSwap 520ms var(--ease-soft); }
   }
 }
 
-@media (min-width: 600px) {
-  html, body { background: #2a0a14; }
+@media (min-width: 768px) {
+  html, body { background: #0d1522; }
   #device-frame {
     position: relative;
     width: 480px;
