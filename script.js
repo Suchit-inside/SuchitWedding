@@ -1595,14 +1595,13 @@ function initWishes() {
 
   const KEY = 'rs_wedding_wishes_v2';
   try { localStorage.removeItem('rs_wedding_wishes_v1'); } catch (_) {}
-  const load = () => {
+  const loadLocal = () => {
     try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (_) { return []; }
   };
-  const save = (items) => {
+  const saveLocal = (items) => {
     try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (_) {}
   };
-  const render = () => {
-    const items = load();
+  const render = (items) => {
     listEl.replaceChildren();
     items.forEach((w) => {
       const bq = document.createElement('blockquote');
@@ -1614,13 +1613,24 @@ function initWishes() {
       listEl.append(bq);
     });
   };
-  render();
+  render(loadLocal());
+
+  // Fetch shared wishes from /api/wishes when hosted on Vercel
+  fetch('/api/wishes')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (data && Array.isArray(data.wishes)) {
+        saveLocal(data.wishes);
+        render(data.wishes);
+      }
+    })
+    .catch(() => {});
 
   msgEl.addEventListener('input', () => {
     if (counterEl) counterEl.textContent = msgEl.value.length + ' / 200';
   });
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = nameEl.value.trim();
     const message = msgEl.value.trim();
@@ -1628,12 +1638,32 @@ function initWishes() {
       if (statusEl) statusEl.textContent = 'Please add your name and a wish.';
       return;
     }
-    const items = load();
-    items.unshift({ name, message, at: Date.now() });
-    save(items);
-    render();
+
+    const entry = { name, message, at: Date.now() };
+    const items = loadLocal();
+    items.unshift(entry);
+    saveLocal(items);
+    render(items);
     form.reset();
     if (counterEl) counterEl.textContent = '0 / 200';
     if (statusEl) statusEl.textContent = 'Thank you! Your wish is now part of our celebration.';
+
+    try {
+      const res = await fetch('/api/wishes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, message }),
+      });
+      if (res.ok) {
+        const listRes = await fetch('/api/wishes');
+        if (listRes.ok) {
+          const data = await listRes.json();
+          if (data && Array.isArray(data.wishes)) {
+            saveLocal(data.wishes);
+            render(data.wishes);
+          }
+        }
+      }
+    } catch (_) {}
   });
 }
