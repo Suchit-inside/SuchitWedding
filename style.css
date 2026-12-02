@@ -1308,7 +1308,7 @@ html.is-hi .ev-verse { font-size: min(clamp(1.06rem, 4.6vw, 1.26rem), 2.4svh); }
   --ev-halo: rgba(255, 246, 236, 0.96);
 }
 /* the cream arch between the curtains, above the shrine */
-.ev-card--mata .ev-content { padding-top: clamp(80px, 15svh, 140px); width: min(64vw, 280px); }
+.ev-card--mata .ev-content { padding-top: clamp(32px, 6svh, 64px); width: min(76vw, 320px); }
 
 .ev-card--haldi {
   --sky: #e7cc96;
