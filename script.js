@@ -1593,6 +1593,7 @@ function initWishes() {
   const listEl = document.getElementById('guestWishes');
   if (!form || !nameEl || !msgEl || !listEl) return;
 
+  const WISHES_API = 'https://suchitruchita.vercel.app/api/wishes';
   const KEY = 'rs_wedding_wishes_v2';
   const SEED_WISHES = [
     {
@@ -1626,13 +1627,14 @@ function initWishes() {
   };
   render(loadLocal());
 
-  // Fetch shared wishes from /api/wishes when hosted on Vercel
-  fetch('/api/wishes')
+  // Fetch shared wishes from the central wishes API so both invites stay in sync
+  fetch(WISHES_API, { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
       if (data && Array.isArray(data.wishes)) {
-        saveLocal(data.wishes);
-        render(data.wishes);
+        const merged = withSeed(data.wishes);
+        saveLocal(merged);
+        render(merged);
       }
     })
     .catch(() => {});
@@ -1660,19 +1662,17 @@ function initWishes() {
     if (statusEl) statusEl.textContent = 'Thank you! Your wish is now part of our celebration.';
 
     try {
-      const res = await fetch('/api/wishes', {
+      const res = await fetch(WISHES_API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, message }),
       });
       if (res.ok) {
-        const listRes = await fetch('/api/wishes');
-        if (listRes.ok) {
-          const data = await listRes.json();
-          if (data && Array.isArray(data.wishes)) {
-            saveLocal(data.wishes);
-            render(data.wishes);
-          }
+        const data = await res.json();
+        if (data && Array.isArray(data.wishes)) {
+          const merged = withSeed(data.wishes);
+          saveLocal(merged);
+          render(merged);
         }
       }
     } catch (_) {}
