@@ -1597,6 +1597,21 @@ function initWishes() {
   const KEY = 'rs_wedding_wishes_v2';
   const SEED_WISHES = [
     {
+      name: 'Rushikesh Jirafe',
+      message: 'Wishing you both a beautiful new beginning filled with endless love, happiness and togetherness. May your journey ahead be blessed with a lifetime of joy and beautiful memories. Congratulations! ❤️',
+      at: 1796358433000,
+    },
+    {
+      name: 'Soumya Meshram',
+      message: 'Wishing you both a lifetime of love, happiness and togetherness. May this new journey bring you countless beautiful memories, endless smiles and lots of blessings. So happy for you! May🪬💌💗',
+      at: 1796358432000,
+    },
+    {
+      name: 'Sneha Ashish Dongre',
+      message: 'Cheers to a beautiful beginning!!! Wishing u both a beautiful forever... 💖Congratulations guyz🥂',
+      at: 1796358431000,
+    },
+    {
       name: 'Rohit Landge',
       message: 'Congratulations, brother! ❤️ Wishing you both a lifetime of happiness, endless love, beautiful memories, and togetherness. May this new chapter of life bring you nothing but joy and blessings.',
       at: 1796234312000,
@@ -1604,8 +1619,13 @@ function initWishes() {
   ];
   try { localStorage.removeItem('rs_wedding_wishes_v1'); } catch (_) {}
   const withSeed = (items) => {
-    const hasSeed = items.some((w) => w.name === SEED_WISHES[0].name && w.message === SEED_WISHES[0].message);
-    return hasSeed ? items : [...items, ...SEED_WISHES];
+    const out = Array.isArray(items) ? [...items] : [];
+    for (const seed of SEED_WISHES) {
+      if (!out.some((w) => w && w.name === seed.name && w.message === seed.message)) {
+        out.push(seed);
+      }
+    }
+    return out;
   };
   const loadLocal = () => {
     try { return withSeed(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (_) { return [...SEED_WISHES]; }
